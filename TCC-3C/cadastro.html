@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essência Bali - Cadastro</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <main class="page-background">
+        <div class="page-overlay"></div>
+        <section class="register-card">
+            <header class="register-title">
+                <h1>Essência Bali</h1>
+                <p>Crie seu espaço de cuidado</p>
+            </header>
+
+            <form id="registerForm" class="login-form">
+                <div>
+                    <label for="registerName">Nome completo</label>
+                    <input id="registerName" name="registerName" type="text" autocomplete="name" required>
+                </div>
+                <div>
+                    <label for="registerEmail">E-mail</label>
+                    <input id="registerEmail" name="registerEmail" type="email" autocomplete="email" required>
+                </div>
+                <div>
+                    <label for="registerPassword">Senha</label>
+                    <input id="registerPassword" name="registerPassword" type="password" autocomplete="new-password" minlength="6" required>
+                </div>
+                <button type="submit">Criar meu cadastro</button>
+            </form>
+
+            <p id="registerStatus" class="register-note" aria-live="polite"></p>
+            <p class="register-note">
+                Já tem cadastro? <a href="login.html">Entrar</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="arquivo.js/cadastro.js"></script>
+</body>
+</html>
+
+<!--
+  Estrutura:
+  .page-background centraliza o formulário.
+  .register-card contém título e campos.
+  Cada campo possui rótulo, preenchimento automático e validação HTML.
+-->

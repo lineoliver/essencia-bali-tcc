@@ -1,0 +1,13 @@
+{
+  "name": "essencia-bali",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicativo Essência Bali de bem-estar e organização",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

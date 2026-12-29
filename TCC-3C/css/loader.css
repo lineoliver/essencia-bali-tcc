@@ -1,0 +1,484 @@
+/* ===================================================
+   LOADER CSS - Essência Bali
+   Página inicial de carregamento com fundo do pulmão
+   =================================================== */
+
+/* Reset e configurações globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: #5d5577;
+    background: linear-gradient(180deg, #dff2ff 0%, #f3e5f8 58%, #fff7d8 100%);
+}
+
+.loader-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 38px 20px 24px;
+    transition: opacity 0.7s ease;
+}
+
+.loader-container.leaving {
+    opacity: 0;
+}
+
+.app-name-container {
+    text-align: center;
+    z-index: 5;
+}
+
+.app-name-container p {
+    font-family: Arial, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7c7198;
+}
+
+.app-name {
+    margin-top: 4px;
+    font-size: clamp(3.2rem, 8vw, 5.5rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #6f668d;
+    font-family: 'Times New Roman', serif;
+}
+
+/* Elementos do fundo */
+.forest {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.hill {
+    position: absolute;
+    bottom: -11vh;
+    width: 75vw;
+    height: 31vh;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+    left: -18vw;
+    background: #bfe4d2;
+}
+
+.hill-front {
+    right: -22vw;
+    bottom: -14vh;
+    background: #d3edcf;
+}
+
+/* Nuvens */
+.cloud {
+    position: absolute;
+    width: 110px;
+    height: 32px;
+    border-radius: 40px;
+    background: rgba(255, 255, 255, 0.85);
+    filter: drop-shadow(0 8px 14px rgba(126, 153, 176, 0.12));
+    animation: cloudDrift 9s ease-in-out infinite;
+}
+
+.cloud:before,
+.cloud:after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.cloud:before {
+    width: 44px;
+    height: 44px;
+    left: 18px;
+    bottom: 8px;
+}
+
+.cloud:after {
+    width: 56px;
+    height: 56px;
+    right: 14px;
+    bottom: 4px;
+}
+
+.cloud-one {
+    top: 18%;
+    left: 8%;
+}
+
+.cloud-two {
+    top: 27%;
+    right: 10%;
+    transform: scale(0.72);
+    animation-delay: -4s;
+}
+
+.cloud-three {
+    top: 12%;
+    left: 52%;
+    transform: scale(0.52);
+    animation-delay: -6s;
+}
+
+@keyframes cloudDrift {
+    50% { margin-left: 18px; }
+}
+
+/* Sol */
+.sun-warm {
+    position: absolute;
+    z-index: 1;
+    top: 19%;
+    right: 18%;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: #f7dfa2;
+    box-shadow: 0 0 28px rgba(247, 223, 162, 0.7);
+    animation: sunGlow 4s ease-in-out infinite;
+}
+
+@keyframes sunGlow {
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 44px rgba(247, 223, 162, 0.82);
+    }
+}
+
+/* Pássaros */
+.bird {
+    position: absolute;
+    z-index: 3;
+    color: #7d92a8;
+    font-size: 24px;
+    animation: birdFly 7s ease-in-out infinite;
+}
+
+.bird-one {
+    top: 17%;
+    left: 33%;
+    transform: rotate(-12deg);
+}
+
+.bird-two {
+    top: 24%;
+    left: 39%;
+    animation-delay: -3s;
+    transform: scale(0.7) rotate(8deg);
+}
+
+@keyframes birdFly {
+    50% {
+        margin-left: 28px;
+        margin-top: -12px;
+    }
+}
+
+/* Rio */
+.stream {
+    position: absolute;
+    z-index: 2;
+    bottom: -4vh;
+    left: 36%;
+    width: 38%;
+    height: 20vh;
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(160deg, #bcdcf0, #eaf7f7);
+    transform: rotate(-8deg);
+    opacity: 0.72;
+}
+
+/* Totoro */
+.totoro {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 16vh;
+    width: 150px;
+    height: 170px;
+    margin-left: -75px;
+    border-radius: 48% 48% 38% 38%;
+    background: #9babc1;
+    box-shadow: 0 18px 30px rgba(100, 112, 140, 0.24);
+    animation: walk 4s ease-in-out infinite;
+}
+
+.totoro-ear {
+    position: absolute;
+    top: -27px;
+    width: 28px;
+    height: 48px;
+    border-radius: 70% 70% 20% 20%;
+    background: #9babc1;
+}
+
+.ear-left {
+    left: 24px;
+}
+
+.ear-right {
+    right: 24px;
+}
+
+.totoro-leaf {
+    position: absolute;
+    top: -18px;
+    left: 59px;
+    width: 33px;
+    height: 24px;
+    border-radius: 100% 0 100% 0;
+    background: #94cda5;
+    color: transparent;
+    transform: rotate(-18deg);
+    z-index: 3;
+}
+
+.totoro-eye {
+    position: absolute;
+    top: 51px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #657087;
+}
+
+.eye-left {
+    left: 42px;
+}
+
+.eye-right {
+    right: 42px;
+}
+
+.totoro-belly {
+    position: absolute;
+    left: 29px;
+    bottom: 25px;
+    width: 92px;
+    height: 75px;
+    border-radius: 50%;
+    background: #e7edf5;
+    color: #8090a8;
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 7px;
+    padding-top: 12px;
+}
+
+.totoro-belly span {
+    display: inline-block;
+    animation: bellyWiggle 2s ease-in-out infinite;
+}
+
+.totoro-belly span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.totoro-belly span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes bellyWiggle {
+    50% { transform: translateY(-3px); }
+}
+
+/* Kodama */
+.kodama {
+    position: absolute;
+    z-index: 5;
+    width: 28px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 7px 12px rgba(90, 105, 130, 0.12);
+    animation: kodamaWalk 4.8s ease-in-out infinite;
+}
+
+.kodama:before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 12px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #4d4d66;
+    box-shadow: 10px 0 #4d4d66;
+}
+
+.kodama-one {
+    left: calc(50% - 150px);
+    bottom: 15vh;
+}
+
+.kodama-two {
+    left: calc(50% + 125px);
+    bottom: 13vh;
+    transform: scale(0.75);
+    animation-delay: -1.4s;
+}
+
+.kodama-three {
+    left: calc(50% + 170px);
+    bottom: 17vh;
+    transform: scale(0.5);
+    background: #5c5b73;
+    animation-delay: -2.2s;
+}
+
+.kodama i {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #55556b;
+}
+
+.kodama i:first-child {
+    left: 8px;
+    top: 15px;
+}
+
+.kodama i:last-child {
+    right: 8px;
+    top: 15px;
+}
+
+@keyframes kodamaWalk {
+    50% { margin-bottom: 12px; }
+}
+
+@keyframes walk {
+    50% { transform: translateY(-7px) rotate(0.8deg); }
+}
+
+/* Folhas */
+.leaf-drift {
+    position: absolute;
+    z-index: 7;
+    font-size: 20px;
+    animation: leafFall 8s linear infinite;
+}
+
+.leaf-one {
+    left: 28%;
+    top: -20px;
+}
+
+.leaf-two {
+    left: 66%;
+    top: -30px;
+    animation-delay: -3s;
+}
+
+.leaf-three {
+    left: 82%;
+    top: -20px;
+    animation-delay: -5s;
+}
+
+@keyframes leafFall {
+    0% { transform: translateY(-30px) rotate(0); }
+    100% { transform: translateY(82vh) rotate(260deg); }
+}
+
+/* Flores */
+.flower {
+    position: absolute;
+    z-index: 6;
+    bottom: 11vh;
+    color: #f5b7c7;
+    font-size: 28px;
+}
+
+.flower-one {
+    left: 12%;
+}
+
+.flower-two {
+    left: 23%;
+    bottom: 8vh;
+    color: #f2d990;
+}
+
+.flower-three {
+    right: 16%;
+    bottom: 9vh;
+}
+
+.flower-four {
+    right: 29%;
+    bottom: 7vh;
+}
+
+/* Texto de carregamento */
+.loading-text {
+    position: relative;
+    z-index: 8;
+    margin-bottom: 6px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.72);
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    box-shadow: 0 8px 24px rgba(106, 126, 150, 0.12);
+    animation: textPulse 2s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+    50% { opacity: 0.72; }
+}
+
+@keyframes textPulse {
+    50% { opacity: 0.72; }
+}
+
+@media (max-width: 640px) {
+    .totoro {
+        transform: scale(0.82);
+        bottom: 14vh;
+    }
+
+    .kodama-one {
+        left: 16%;
+    }
+
+    .kodama-two {
+        right: 18%;
+        left: auto;
+    }
+
+    .kodama-three {
+        right: 10%;
+        left: auto;
+    }
+
+    .cloud-one {
+        left: -20px;
+    }
+
+    .cloud-two {
+        right: -20px;
+    }
+
+    .loading-text {
+        max-width: 320px;
+        text-align: center;
+    }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essência Bali - Entrar</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <main class="page-background">
+        <div class="page-overlay"></div>
+        <section class="login-card">
+            <div class="login-header">
+                <p class="login-subtitle">Seu refúgio começa aqui</p>
+                <h1>Essência Bali</h1>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div>
+                    <label for="username">E-mail ou usuário</label>
+                    <input id="username" name="username" type="text" autocomplete="username" placeholder="Digite seu usuário" required>
+                </div>
+                <div>
+                    <label for="password">Senha</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+                </div>
+                <button type="submit">Entrar no meu espaço</button>
+            </form>
+            <div class="auth-links">
+                <button type="button" id="forgotPassword">Esqueci minha senha</button>
+                <p>Não tem cadastro? <a id="registerLink" href="cadastro.html">Cadastre-se</a></p>
+            </div>
+            <p id="loginStatus" class="auth-status" aria-live="polite"></p>
+        </section>
+    </main>
+    <script src="arquivo.js/login.js"></script>
+    <!--
+      Estrutura:
+      .login-card contém os elementos de acesso.
+      #loginForm recebe nome/e-mail e senha.
+      #loginStatus mostra mensagens sem recarregar.
+      #registerLink envia para o cadastro.
+    -->
+</body>
+</html>

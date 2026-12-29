@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essência Bali — Meu espaço</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <!-- Cabeçalho lateral: atalhos principais do aplicativo Essência Bali -->
+    <button class="brand" data-view="inicio" aria-label="Início"><span>🌸</span><strong>Essência Bali</strong></button>
+    <nav aria-label="Menu principal">
+      <!-- Menu lateral: cada ícone representa uma área do bem-estar ou organização -->
+      <button class="nav-item active" data-view="inicio"><span>🏡</span><b>Início</b></button>
+      <button class="nav-item" data-view="ajuda"><span>🤍</span><b>Ajuda</b></button>
+      <button class="nav-item" data-view="planner"><span>📚</span><b>Planner</b></button>
+      <button class="nav-item" data-view="lembretes"><span>⏰</span><b>Lembretes</b></button>
+      <button class="nav-item" data-view="monitoramento"><span>🌈</span><b>Monitoramento</b></button>
+      <button class="nav-item" data-view="jogos"><span>🎮</span><b>Jogos</b></button>
+      <button class="nav-item" data-view="personalizacao"><span>🎨</span><b>Personalização</b></button>
+    </nav>
+    <button class="profile-button" id="profileButton" data-view="perfil"><span id="avatar">A</span><div><b id="profileName">Meu perfil</b><small>Editar perfil</small></div><i>✎</i></button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p id="dateText"></p><h1 id="greeting">🌷 Olá!</h1><p id="welcomeQuote" class="quote"></p></div>
+      <label class="search"><span>⌕</span><input id="globalSearch" placeholder="Pesquisar na Essência Bali"></label>
+    </header>
+
+    <section id="view-inicio" class="view active">
+      <div class="welcome-grid">
+        <article class="card weather-card">
+          <div><small>CLIMA AGORA</small><button id="weatherSearch" title="Pesquisar cidade">⌕</button></div>
+          <strong id="weatherTemp">—°</strong><p id="weatherCondition">Localizando...</p>
+          <span id="weatherLocation">Permita a localização</span>
+          <div class="weather-details"><span>Sensação <b id="feels">—°</b></span><span>Umidade <b id="humidity">—%</b></span><span>Vento <b id="wind">—</b></span></div>
+        </article>
+
+        <article class="card mood-card">
+          <small>AVALIAÇÃO EMOCIONAL</small><h2>Como está sendo seu dia?</h2>
+          <div class="emoji-row" id="emojiRow"><button data-score="1" title="Muito difícil">😢</button><button data-score="2" title="Difícil">😕</button><button data-score="3" title="Neutro">😐</button><button data-score="4" title="Bem">🙂</button><button data-score="5" title="Muito bem">😄</button></div>
+          <textarea id="moodDescription" placeholder="Quer escrever sobre o seu dia?"></textarea><button class="primary" id="saveMood">Salvar avaliação</button>
+        </article>
+
+        <article class="card welcome-art"><div><small>UM NOVO DIA</small><h2>Você não precisa<br>dar conta de tudo.</h2></div><div class="landscape"><span class="sun"></span><span class="cloud-a"></span><span class="hill-a"></span><span class="hill-b"></span><span class="flower-a">✿</span></div></article>
+      </div>
+
+      <section class="feature-grid">
+        <button class="feature-card feature-help" data-view="ajuda"><span>🫶</span><div><small>ENCONTRE APOIO</small><strong>Ajuda</strong></div></button>
+        <button class="feature-card feature-planner" data-view="planner"><span>📝</span><div><small>ORGANIZE SUA ROTINA</small><strong>Planner</strong></div></button>
+        <button class="feature-card feature-reminders" data-view="lembretes"><span>💧</span><div><small>CUIDE DOS DETALHOS</small><strong>Lembretes</strong></div></button>
+        <button class="feature-card feature-monitor" data-view="monitoramento"><span>🌼</span><div><small>ACOMPANHE SUA JORNADA</small><strong>Monitoramento</strong></div></button>
+      </section>
+
+      <section class="card calendar-card"><header><button id="prevMonth" aria-label="Mês anterior">‹</button><h2 id="calendarTitle"></h2><button id="nextMonth" aria-label="Próximo mês">›</button></header><div class="weekdays"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div><div id="calendarGrid" class="calendar-grid"></div></section>
+    </section>
+
+    <section id="view-planner" class="view">
+      <!-- Planner: tarefas à esquerda e bloco de notas rápido à direita. -->
+      <div class="page-heading"><div><small>ORGANIZAÇÃO PESSOAL</small><h1>📚 Planner</h1></div><button class="primary" id="addTask">＋ Nova tarefa</button></div>
+      <div class="tool-layout">
+        <article class="card"><div class="filters"><button class="active" data-filter="todas">Todas</button><button data-filter="pendentes">Pendentes</button><button data-filter="concluidas">Concluídas</button></div><div id="taskList" class="task-list"></div></article>
+        <aside class="card notes-card">
+          <h2>📝 Anotações rápidas</h2>
+          <textarea id="quickNotes" placeholder="Anote uma ideia, lembrete ou pensamento..."></textarea>
+          <div class="quick-actions">
+            <button class="primary" id="saveNotes">💾 Salvar anotação</button>
+            <button type="button" class="danger" id="cancelNoteEdit" hidden>Cancelar edição</button>
+          </div>
+          <div id="notesList" class="notes-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-lembretes" class="view"><div class="page-heading"><div><small>CUIDADO COM VOCÊ</small><h1>Lembretes</h1></div><button class="primary" id="addReminder">+ Novo lembrete</button></div><section class="card reminder-card"><div class="water-box"><span>💧</span><div><h2>Hora de beber água</h2><p>Configure os horários que funcionam para você.</p></div><label class="switch"><input id="waterEnabled" type="checkbox"><span></span></label></div><div id="waterTimes" class="water-times"></div></section><div id="reminderList" class="reminder-list"></div></section>
+
+    <section id="view-ajuda" class="view"><div class="page-heading"><div><small>VOCÊ NÃO ESTÁ SOZINHA(O)</small><h1>Central de apoio</h1></div></div><div class="emergency-grid"><article class="card"><h2>Emergência imediata</h2><div id="emergencyList" class="phone-list"></div></article><article class="card emotional-support"><h2>Quando você precisar conversar</h2><strong>CVV — 188</strong><p>Atendimento voluntário e gratuito, 24 horas.</p><a href="tel:188">Ligar agora</a></article></div><h2 class="section-title">Profissionais que podem ajudar</h2><div id="professionList" class="profession-grid"></div></section>
+
+    <section id="view-monitoramento" class="view">
+      <div class="page-heading">
+        <div><small>SUA JORNADA</small><h1>🌈 Monitoramento</h1></div>
+        <label class="period-filter">Período
+          <select id="moodPeriod" aria-label="Período do gráfico">
+            <option value="7">Últimos 7 dias</option>
+            <option value="30">Últimos 30 dias</option>
+            <option value="0">Todo o período</option>
+          </select>
+        </label>
+      </div>
+      <section class="card chart-card">
+        <div class="chart-summary">
+          <div class="average-summary"><small>MÉDIA DO PERÍODO</small><strong id="moodAverage">—</strong><span id="moodAverageLabel">Salve avaliações para acompanhar sua jornada</span><div class="average-meter" aria-label="Média visual de 1 a 5"><span id="moodAverageFill"></span></div></div>
+          <div class="count-summary"><small>AVALIAÇÕES</small><strong id="moodCount">0</strong><span>no período selecionado</span></div>
+        </div>
+        <div class="chart-key"><span>😢 Difícil</span><span>😐 Neutro</span><span>😄 Bem</span></div>
+        <div id="moodChart" class="mood-chart" aria-label="Gráfico das avaliações emocionais"></div>
+      </section>
+      <section class="card history-card"><h2>🌷 Histórico emocional</h2><div id="moodHistory"></div></section>
+    </section>
+
+    <section id="view-jogos" class="view"><div class="page-heading"><div><small>RESPIRE E BRINQUE</small><h1>🎮 Jogos relaxantes</h1></div></div><div class="games-grid"><article class="game-card"><div class="game-art infinity-art" aria-hidden="true"><span>✦</span><i>∞</i><b>✿</b><em>🌼</em></div><h2>Infinity Loop</h2><p>Conecte caminhos sem pressão.</p><button class="primary" id="openInfinity">Jogar</button></article><article class="game-card"><div class="game-art dots-art" aria-hidden="true"><span></span><span></span><span></span><span></span><b>✧</b><em>🌷</em></div><h2>Two Dots</h2><p>Forme combinações leves e bonitas.</p><button class="primary" id="openDots">Jogar</button></article></div><section id="gameArea" class="card game-area" hidden></section></section>
+
+    <section id="view-personalizacao" class="view"><div class="page-heading"><div><small>SEU ESPAÇO</small><h1>🎨 Personalização</h1></div></div><section class="card color-card"><h2>Escolha uma cor acolhedora</h2><p class="color-hint">Toque em uma paleta para deixar o app com a sua cara.</p><div class="color-options"><button type="button" data-color="blue" style="--swatch:#bfdcf1" aria-label="Azul céu" aria-pressed="false"><span class="color-swatch" aria-hidden="true">☁️</span><strong>Azul céu</strong></button><button type="button" data-color="pink" style="--swatch:#f3bfd0" aria-label="Rosa flor" aria-pressed="false"><span class="color-swatch" aria-hidden="true">🌸</span><strong>Rosa flor</strong></button><button type="button" data-color="purple" style="--swatch:#cec1e8" aria-label="Lilás" aria-pressed="false"><span class="color-swatch" aria-hidden="true">🪻</span><strong>Lilás</strong></button><button type="button" data-color="yellow" style="--swatch:#f4dda0" aria-label="Amarelo sol" aria-pressed="false"><span class="color-swatch" aria-hidden="true">🌞</span><strong>Amarelo sol</strong></button><button type="button" data-color="green" style="--swatch:#bcdccb" aria-label="Verde jardim" aria-pressed="false"><span class="color-swatch" aria-hidden="true">🌿</span><strong>Verde jardim</strong></button></div></section></section>
+
+    <section id="view-perfil" class="view">
+      <!-- Botão de retorno rápido: volta ao dashboard sem apagar dados editados anteriormente. -->
+      <button class="back-button" id="backToHome" type="button">🏡 Voltar para o login</button>
+      <div class="page-heading">
+        <div><small>SEUS DADOS</small><h1>✏️ Editar perfil</h1></div>
+      </div>
+      <form id="profileForm" class="card profile-form">
+        <label>Nome 🌷<input id="editName"></label>
+        <label>Idade 🎂<input id="editAge" type="number" min="1"></label>
+        <label>E-mail 💌<input id="editEmail" type="email"></label>
+        <label>Nova senha 🔐<input id="editPassword" type="password" minlength="6" placeholder="Deixe em branco para manter"></label>
+        <button class="primary" type="submit">💾 Salvar alterações</button>
+        <button type="button" class="danger" id="deleteAccount">🗑️ Excluir conta</button>
+      </form>
+    </section>
+  </main>
+
+  <aside class="chat-panel">
+    <header><div class="chat-avatar">🌿</div><div><strong>Guia Essência</strong><small><i></i> ✨ Disponível</small></div><button id="closeChat">×</button></header>
+    <div id="chatMessages" class="chat-messages"><article class="assistant"><p>Olá! Posso conversar sobre organização, estudos, bem-estar e dúvidas gerais. Como posso acolher seu dia?</p></article></div>
+    <form id="chatForm" class="chat-input"><input id="chatText" placeholder="Escreva uma mensagem..."><button aria-label="Enviar">➤</button></form>
+  </aside>
+
+  <div id="modalRoot"></div>
+  <script src="arquivo.js/dashboard.js"></script>
+</body>
+</html>
